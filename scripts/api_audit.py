@@ -13,7 +13,7 @@ is reported as "SKIP (extra not installed)" -- the base install does not carry
 every extra.
 
 A handful of signature spot-checks then guard the call shapes the course
-relies on (litellm.completion, phoenix.otel.register, FastMCP.tool,
+relies on (litellm.completion, phoenix.otel.register, MCPServer.tool,
 shoplab.rules.decide, shoplab.world.search_policy, obs.enable_phoenix).
 """
 
@@ -31,15 +31,14 @@ sys.path.insert(0, str(ROOT / "src"))   # shoplab is not pip-installed yet
 
 ROOTS = ("litellm", "mcp", "a2a", "langgraph", "langchain", "smolagents",
          "deepagents", "phoenix", "openinference", "obs", "shoplab",
-         # framework taught in its own isolated venv: not present in the main
-         # venv, so its dotted names resolve to SKIP (extra not installed)
+         # framework taught in its own environment (envs/crewai): not present in
+         # the main one, so its dotted names resolve to SKIP (extra not installed)
          # rather than being silently uncollected. See docs/CONVENTIONS.md.
          "crewai",
-         # main-venv appendix frameworks (co-install with the main stack, so
+         # main-environment appendix frameworks (co-install with the main stack, so
          # their dotted names resolve to OK). Distinctive roots only -- the
-         # openai-agents and strands appendices run in isolated venvs and would
-         # only SKIP here, so we rely on their live execution rather than adding
-         # generic roots ("agents"/"strands") that collide with local vars.
+         # openai-agents and strands appendices import as generic names, so we
+         # rely on their live execution rather than adding roots ("agents"/"strands") that collide with local vars.
          "pydantic_ai", "google", "agent_framework", "llama_index", "agno")
 ROOT_ALT = "|".join(ROOTS)
 DOTTED_RE = re.compile(rf"\b(?:{ROOT_ALT})(?:\.[A-Za-z_]\w*)+")
@@ -156,9 +155,9 @@ def spot_phoenix_register() -> None:
 
 
 def spot_fastmcp() -> None:
-    from mcp.server.fastmcp import FastMCP
-    if not hasattr(FastMCP, "tool"):
-        raise RuntimeError("mcp.server.fastmcp.FastMCP has no 'tool' attribute")
+    from mcp.server import MCPServer
+    if not hasattr(MCPServer, "tool"):
+        raise RuntimeError("mcp.server.MCPServer has no 'tool' attribute")
 
 
 def spot_shoplab_decide() -> None:
@@ -188,7 +187,7 @@ SPOT_CHECKS = [
     ("litellm.completion is callable", spot_litellm_completion, False),
     ("phoenix.otel.register accepts project_name/auto_instrument/endpoint",
      spot_phoenix_register, True),
-    ("mcp.server.fastmcp.FastMCP exists and has a tool attribute",
+    ("mcp.server.MCPServer exists and has a tool attribute",
      spot_fastmcp, True),
     ("shoplab.rules.decide takes (ticket, order, customer)",
      spot_shoplab_decide, False),

@@ -15,12 +15,12 @@ every framework repackages machinery you built by hand in Parts 1-4.
   **Every archetype cell links to the primary source that supports it** (all URLs registered in
   `docs/citations.json`). Other columns are engineering facts from our own runs, not marketing.
 - **Conflict notes** are the unique data here: what actually happened when we resolved each library
-  against the course's base stack (`litellm>=1.96,<2`, `mcp[cli]>=1.28,<2`, `pydantic 2.13`,
-  Python 3.12.3). Seven co-install on the main venv; three needed a fresh venv and a registered
-  kernel. Measured 2026-08-15. The [resolver evidence](#resolver-evidence-our-own-data) section
+  against the course's main stack (`litellm 1.116`, `openai 3.77`, `mcp 2.4`, `pydantic 2.14`,
+  Python 3.12). Eight co-install in the main environment; two need their own environment and
+  kernel. Measured 2027-01-01. The [resolver evidence](#resolver-evidence-our-own-data) section
   expands each note with exact pins and observed versions.
 - **Install weight** is the transitive base-dependency closure (no extras) of the top-level
-  package, counted from the installed metadata graph on 2026-08-15 — a like-for-like proxy, not a
+  package, counted from the lockfiles on 2027-01-01 — a like-for-like proxy, not a
   disk figure.
 - **The seam moves in every row.** Each library routes model calls through its own client, so the
   cost `LEDGER` and disk cache you built in ch01/ch03 stop seeing them unless you re-instrument. The
@@ -33,16 +33,16 @@ every framework repackages machinery you built by hand in Parts 1-4.
 
 | Framework | Archetype | State model | Persistence / checkpointing | HITL | MCP | Model access (agnostic?) | Weight (deps) | Conflict notes |
 |---|---|---|---|---|---|---|---|---|
-| **LangGraph** (ch16) | [graph](https://docs.langchain.com/oss/python/langgraph/overview) | `TypedDict` state + reducers (`add_messages`) | first-class [checkpointer + store](https://docs.langchain.com/oss/python/langgraph/persistence) | [`interrupt`](https://docs.langchain.com/oss/python/langgraph/interrupts) / `interrupt_before` | via `langchain-mcp-adapters` (separate pkg) | LangChain integrations; ch16 used `ChatOpenAI`, **had to strip `openrouter/`** (not LiteLLM-native) | medium ~36 (extra also pulls langchain + langchain-openai + deepagents) | co-installs (Py 3.12) |
-| **smolagents** (ch17) | [code-as-action](https://huggingface.co/docs/smolagents/index) ([CodeAct](https://arxiv.org/abs/2402.01030)) | `agent.memory.steps` trajectory; code vars in the executor namespace | in-memory only | no per-tool gate; keep risky tools out of `CodeAgent` scope / sandbox | `mcp` extra (1.x) | `LiteLLMModel` — course `MODEL` string, `openrouter/` prefix intact | medium ~29 | co-installs |
-| **CrewAI** (ch18) | [team](https://docs.crewai.com/) | `Task` outputs + `context=[...]` handoff | crew memory (opt-in); in-memory default | task-level `human_input` (coarse; not exercised in ch18) | base dep `mcp~=1.28.1` | `LLM("openrouter/...")` over LiteLLM | very heavy ~138 | **own venv:** `mcp~=1.28.1`, `pydantic<2.13`, `openai<3` |
-| **OpenAI Agents SDK** ([appendix](A-openai-agents-sdk.ipynb)) | [model-driven](https://openai.github.io/openai-agents-python/) ([ReAct](https://arxiv.org/abs/2210.03629)) | `result.new_items` / `to_state()`; sessions | serializable run state; session memory | `needs_approval=True` + `state.approve()` | built-in `agents.mcp` (`mcp<3`) | default OpenAI; `LitellmModel` for provider-agnostic (we used it) | medium ~41 | **own venv:** needs `openai>=3` vs main litellm's `openai<3` |
-| **PydanticAI** ([appendix](A-pydantic-ai.ipynb)) | [typed](https://pydantic.dev/docs/ai/overview/) | message history + typed `output_type` result | serialize history + `DeferredToolRequests` to resume | `requires_approval=True` + `DeferredToolRequests` | `mcp` extra via `fastmcp-slim` (3.x) | "every model a string swap away" (cited); we used `OpenAIChatModel` + `OpenRouterProvider` | light ~22 (`-slim`) | co-installs (`pydantic-ai-slim[openai]`) |
-| **Google ADK** ([appendix](A-google-adk.ipynb)) | [model-driven](https://adk.dev/) + team (multi-agent) | `Session` + `State` via a session service | session service (`InMemoryRunner`; pluggable backends) | `require_confirmation=True` + `adk_request_confirmation` | `mcp` extra (`>=1.24,<2`) | native Gemini; `LiteLlm(model=MODEL)` for others (we used it) | heavy ~60 | co-installs; pins `openai<3` (aligned) |
-| **Microsoft Agent Framework** ([appendix](A-microsoft-agent-framework.ipynb)) | [model-driven](https://learn.microsoft.com/en-us/agent-framework/overview/) + graph workflows | `AgentThread` / `AgentSession` | session carries the paused run; middleware hooks | `approval_mode="always_require"` + `to_function_approval_response` | `mcp` extra (`>=1.24,<2`) | model client is a **separate package**; we wrote a LiteLLM `BaseChatClient` | light ~8 (`-core` only) | co-installs (`agent-framework-core`) |
-| **AWS Strands** ([appendix](A-aws-strands.ipynb)) | [model-driven](https://strandsagents.com/) (cited: "model-driven") | `Agent.messages` across turns; `SessionManager` | session manager (opt-in) | `BeforeToolCallEvent` + `cancel_tool` (light); heavier interrupt system available | base dep `mcp<2` | `LiteLLMModel(model_id=MODEL)` | medium ~47 | **own venv:** `strands[litellm]` caps `litellm<=1.95.0` (main pins `>=1.96`); also `mcp<2` |
-| **LlamaIndex Workflows** ([appendix](A-llamaindex-workflows.ipynb)) | [workflow](https://developers.llamaindex.ai/python/llamaagents/workflows/) | `Context.store` + `Event` objects between `@step`s | `Context` (serializable); event-driven | `InputRequiredEvent` / `HumanResponseEvent` | via separate `llama-index` MCP tool spec (not the engine) | any LlamaIndex `LLM`; we used `LiteLLM` | light ~9 (standalone engine) | co-installs (`llama-index-workflows` + `-llms-litellm`) |
-| **Agno** ([appendix](A-agno.ipynb)) | [model-driven](https://docs.agno.com/) + team + workflow (cited: "agents, teams, and workflows") | session message list (`run.messages` / `get_chat_history`) + `session_state` | session `db` / `memory_manager` (opt-in; in-memory in the appendix) | `@tool(requires_confirmation=True)` + `run.is_paused` / `continue_run` | `mcp` extra (`<2` + `fastmcp<4`) | native `OpenRouter` model class (multi-provider built-ins) | medium ~28 | co-installs (`agno` extra) |
+| **LangGraph** (ch16) | [graph](https://docs.langchain.com/oss/python/langgraph/overview) | `TypedDict` state + reducers (`add_messages`) | first-class [checkpointer + store](https://docs.langchain.com/oss/python/langgraph/persistence) | [`interrupt`](https://docs.langchain.com/oss/python/langgraph/interrupts) / `interrupt_before` | via `langchain-mcp-adapters` (separate pkg) | LangChain integrations; ch16 used `ChatOpenAI`, **had to strip `openrouter/`** (not LiteLLM-native) | medium ~37 (extra also pulls langchain + langchain-openai + deepagents) | co-installs (Py 3.12) |
+| **smolagents** (ch17) | [code-as-action](https://huggingface.co/docs/smolagents/index) ([CodeAct](https://arxiv.org/abs/2402.01030)) | `agent.memory.steps` trajectory; code vars in the executor namespace | in-memory only | no per-tool gate; keep risky tools out of `CodeAgent` scope / sandbox | `mcp` extra (still `mcp<2`; unused here) | `LiteLLMModel` — course `MODEL` string, `openrouter/` prefix intact | medium ~27 | co-installs |
+| **CrewAI** (ch18) | [team](https://docs.crewai.com/) | `Task` outputs + `context=[...]` handoff | crew memory (opt-in); in-memory default | task-level `human_input` (coarse; not exercised in ch18) | optional (no longer a base dep) | `LLM("openrouter/...")` through its own client (LiteLLM is an optional dep) | heavy ~63 | **own environment:** `openai<3`, `httpx~=0.28.1` |
+| **OpenAI Agents SDK** ([appendix](A-openai-agents-sdk.ipynb)) | [model-driven](https://openai.github.io/openai-agents-python/) ([ReAct](https://arxiv.org/abs/2210.03629)) | `result.new_items` / `to_state()`; sessions | serializable run state; session memory | `needs_approval=True` + `state.approve()` | built-in `agents.mcp` (`mcp<3`) | default OpenAI; `LitellmModel` for provider-agnostic (we used it) | medium ~37 | co-installs; can't share with CrewAI (`openai>=3.48` vs `<3`) |
+| **PydanticAI** ([appendix](A-pydantic-ai.ipynb)) | [typed](https://pydantic.dev/docs/ai/overview/) | message history + typed `output_type` result | serialize history + `DeferredToolRequests` to resume | `requires_approval=True` + `DeferredToolRequests` | `mcp` extra via `fastmcp-slim` | "every model a string swap away" (cited); we used `OpenAIChatModel` + `OpenRouterProvider` | light ~16 (`-slim`) | co-installs (`pydantic-ai-slim[openai]`) |
+| **Google ADK** ([appendix](A-google-adk.ipynb)) | [model-driven](https://adk.dev/) + team (multi-agent) | `Session` + `State` via a session service | session service (`InMemoryRunner`; pluggable backends) | `require_confirmation=True` + `adk_request_confirmation` | `mcp` extra (`>=1.24,<3`) | native Gemini; `LiteLlm(model=MODEL)` for others (we used it) | heavy ~50 | co-installs |
+| **Microsoft Agent Framework** ([appendix](A-microsoft-agent-framework.ipynb)) | [model-driven](https://learn.microsoft.com/en-us/agent-framework/overview/) + graph workflows | `AgentThread` / `AgentSession` | session carries the paused run; middleware hooks | `approval_mode="always_require"` + `to_function_approval_response` | `mcp>=2.2,<3` in the `all` extra | model client is a **separate package**; we wrote a LiteLLM `BaseChatClient` | light ~10 (`-core` only) | co-installs (`agent-framework-core`) |
+| **AWS Strands** ([appendix](A-aws-strands.ipynb)) | [model-driven](https://strandsagents.com/) (cited: "model-driven") | `Agent.messages` across turns; `SessionManager` | session manager (opt-in) | `BeforeToolCallEvent` + `cancel_tool` (light); heavier interrupt system available | base dep `mcp<2.4` | `LiteLLMModel(model_id=MODEL)` | medium ~47 | **own environment:** `litellm<1.114`, `mcp<2.4` |
+| **LlamaIndex Workflows** ([appendix](A-llamaindex-workflows.ipynb)) | [workflow](https://developers.llamaindex.ai/python/llamaagents/workflows/) | `Context.store` + `Event` objects between `@step`s | `Context` (serializable); event-driven | `InputRequiredEvent` / `HumanResponseEvent` | via separate `llama-index` MCP tool spec (not the engine) | any LlamaIndex `LLM`; we used `LiteLLM` | light ~8 (standalone engine) | co-installs (`llama-index-workflows` + `-llms-litellm`) |
+| **Agno** ([appendix](A-agno.ipynb)) | [model-driven](https://docs.agno.com/) + team + workflow (cited: "agents, teams, and workflows") | session message list (`run.messages` / `get_chat_history`) + `session_state` | session `db` / `memory_manager` (opt-in; in-memory in the appendix) | `@tool(requires_confirmation=True)` + `run.is_paused` / `continue_run` | `mcp` extra (`>=2.1,<3`) | native `OpenRouter` model class (multi-provider built-ins) | medium ~30 | co-installs (`agno` extra) |
 
 Archetype cells carry two or three shapes for the libraries whose own docs advertise more than one
 (ADK, Agno, Microsoft) — the linked term is the one this course exercises; the trailing terms are
@@ -50,39 +50,24 @@ what the same cited page also claims.
 
 ## Resolver evidence (our own data)
 
-Running `pip install -e ".[<extra>]"` against the base stack, 2026-08-15, Python 3.12.3. Main venv
-observed: `litellm 1.96.2`, `openai 2.54.0`, `mcp 1.29.0`, `pydantic 2.13.4`, with `fastmcp-slim 3.4.7`
-coexisting — every framework below co-installs there **except** the three called out.
+Resolved with `uv lock` on 2027-01-01, Python 3.12. The main environment lands on `litellm 1.116.0`,
+`openai 3.77.0`, `mcp 2.4.1`, `pydantic 2.14.4`: the latest release of each. Every framework below
+co-installs there **except** two.
 
-- **CrewAI — own venv.** `crewai 1.15.16` declares `mcp~=1.28.1` (resolves to `1.28.1`, below the
-  main venv's `1.29.0`), `pydantic<2.13,>=2.11.9` (resolves to `2.12.5`, below the main venv's
-  `2.13.4`), and `openai<3,>=2.30.0`. Two hard downgrades from the shared stack, plus by far the
-  heaviest closure (~138). This is a real conflict, not tidiness (ch18 states the same).
-- **OpenAI Agents SDK — own venv.** `openai-agents 0.21.0` requires `openai>=3.0.0,<4` (resolves to
-  `3.1.0`). The main stack's `litellm 1.96.2` requires `openai>=2.20.0,<3.0.0`, so the two cannot
-  share a venv; the resolver drops `litellm` to `1.83.0` (which lifts the `<3` cap) and pulls
-  `mcp 2.0.0` — the **only** venv in the course where mcp goes to 2.x.
-- **AWS Strands — own venv.** `strands-agents[litellm] 1.52.0` caps `litellm<=1.95.0`, directly
-  below the course pin `litellm>=1.96`; the venv lands on `litellm 1.95.0`. It also pins
-  `mcp<2.0.0,>=1.23.0` (the course-stated reason) and `openai<3` — both aligned with the main
-  stack, so the binding conflict is the litellm cap.
-- **The co-installers.** LangGraph, smolagents, PydanticAI (`-slim`), Google ADK,
-  Microsoft `agent-framework-core`, LlamaIndex Workflows, and Agno all resolve cleanly onto the
-  main venv. ADK is the heaviest of these (~60); `agent-framework-core` (~8) and
-  `llama-index-workflows` (~9) are the lightest — both ship the runtime and leave the model client
-  to a separate package or extra.
+- **CrewAI — own environment.** `crewai 1.15.56` requires `openai<3,>=2.30.0`, a major version behind
+  the main stack, so `envs/crewai` lands on `openai 2.54.0`. It also pins `httpx~=0.28.1`, and the main stack is on 0.29. The clash with the OpenAI Agents SDK
+  (`openai>=3.48.0`) is absolute: no environment can hold both.
+- **AWS Strands — own environment.** `strands-agents[litellm] 1.72.0` caps `litellm<1.114.0` and
+  `mcp<2.4`, so `envs/strands` lands on `litellm 1.113.7` and `mcp 2.3.0`. It *would* resolve beside the
+  main stack, by pulling both packages back for every chapter. Its own environment avoids that.
+- **The co-installers.** LangGraph, smolagents, PydanticAI (`-slim`), Google ADK, the OpenAI Agents SDK,
+  Microsoft `agent-framework-core`, LlamaIndex Workflows, and Agno all resolve onto the main stack.
+  ADK is the heaviest (~50); `llama-index-workflows` (~8) and `agent-framework-core` (~10) are the
+  lightest — both ship the runtime and leave the model client to a separate package or extra.
 
-### The `mcp < 2` through-line
-
-The course pins `mcp>=1.28,<2` and teaches `FastMCP` 1.x on purpose (ch13). mcp 2.0 renamed the
-server class (`FastMCP` -> `MCPServer`), and the whole surrounding ecosystem still sits on the 1.x
-line: `crewai` (`mcp~=1.28.1`), `strands-agents` (`mcp<2`), `google-adk` and `agent-framework-core`
-(`mcp>=1.24,<2`), `agno` (`mcp<2`), and arize-phoenix's `fastmcp-slim 3.x` all resolve to `mcp 1.29.0`
-in the main venv. Only the isolated openai-agents venv reached `mcp 2.0.0`, and it does not touch the
-course's MCP server. See the [MCP Python SDK README](https://github.com/modelcontextprotocol/python-sdk)
-("keep a `<2` upper bound ... until you've migrated") and the maintained
-[v1.x branch](https://github.com/modelcontextprotocol/python-sdk/tree/v1.x) that the pin resolves to.
-Separately, `arize-phoenix` 20.x forces **Python >= 3.12** on the whole course.
+**These facts expire.** Between August 2026 and January 2027, CrewAI dropped its `mcp` dependency and its
+`pydantic<2.13` cap, LiteLLM lifted its `openai<3` cap (which let the OpenAI Agents SDK back into the main
+environment), and the ecosystem moved from `mcp` 1.x to 2.x. Re-resolve before you trust a table like this.
 
 ## Which to reach for
 
@@ -103,8 +88,8 @@ is right that the first answer is usually the simplest thing that works.
 - **Typed, validated IO with the least ceremony** — declare the output shape, never write a parser:
   **PydanticAI** (appendix). Light (`-slim`), typed end to end.
 - **A provider-agnostic model-driven loop with few abstractions** — `run_agent` with a logo, model
-  swapped by a LiteLLM string: **OpenAI Agents SDK** or **AWS Strands** (appendices). Note both need
-  their own venv.
+  swapped by a LiteLLM string: **OpenAI Agents SDK** or **AWS Strands** (appendices). Strands needs
+  its own environment.
 - **A Gemini-native, session-backed enterprise runtime** with multi-agent orchestration:
   **Google ADK** (appendix). Heaviest co-installer, but a real `Session` service and a first-class
   confirmation pause.
@@ -140,8 +125,7 @@ registered: LangGraph [overview](https://docs.langchain.com/oss/python/langgraph
 and [ReAct](https://arxiv.org/abs/2210.03629); [PydanticAI](https://pydantic.dev/docs/ai/overview/);
 [Google ADK](https://adk.dev/); [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/);
 [AWS Strands](https://strandsagents.com/); [LlamaIndex Workflows](https://developers.llamaindex.ai/python/llamaagents/workflows/);
-[Agno](https://docs.agno.com/); [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
-and its [v1.x branch](https://github.com/modelcontextprotocol/python-sdk/tree/v1.x); and Anthropic's
+[Agno](https://docs.agno.com/); [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk); and Anthropic's
 [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). Version,
-dependency-count, and pin figures are from the installed metadata of the course venvs on 2026-08-15.
+dependency-count, and pin figures are from the the course lockfiles on 2027-01-01.
 ```

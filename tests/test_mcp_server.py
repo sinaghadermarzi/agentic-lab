@@ -1,7 +1,7 @@
 """The chapter-13 MCP server registers the expected tools/resource/prompt.
 
 Pure offline introspection: importing ``mcp_servers.shopdesk_server`` builds the
-``FastMCP`` instance (the ``if __name__ == "__main__"`` guard means no
+``MCPServer`` instance (the ``if __name__ == "__main__"`` guard means no
 ``mcp.run()`` fires on import), and we read its managers directly. No stdio
 subprocess, no event loop -- the live end-to-end round-trip is exercised by the
 chapter-13 client, not here.
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest
 
-pytest.importorskip("mcp", reason="needs the .[mcp] extra (mcp>=1.28,<2)")
+pytest.importorskip("mcp", reason="needs the .[mcp] extra (mcp>=2.3)")
 
 from mcp_servers import shopdesk_server as srv
 
@@ -28,7 +28,7 @@ EXPECTED_TOOLS = {
 
 
 def test_import_does_not_start_a_server():
-    # A FastMCP instance exists and is named; importing did not block on serve().
+    # An MCPServer instance exists and is named; importing did not block on serve().
     assert MCP.name == "larkspur-shopdesk"
     assert MCP.instructions and "ops desk" in MCP.instructions
 

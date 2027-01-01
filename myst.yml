@@ -1,0 +1,78 @@
+# The rendered course site (Jupyter Book 2). Preview locally:  uvx jupyter-book start
+# Built from the stripped notebooks without executing them; run the chapters
+# yourself (they need an OpenRouter key) to see live outputs.
+version: 1
+project:
+  title: agentic-lab
+  authors:
+    - name: Sina Ghadermarzi
+  copyright: '2027'
+  exclude:
+    - .venv*
+    - envs
+    - _build
+    - pi_lab/node_modules
+    - '**/.ipynb_checkpoints'
+    - .litellm_cache
+    - artifacts
+    - .pytest_cache
+  github: sinaghadermarzi/agentic-lab
+  settings:
+    parser:
+      dollarmath: false   # $ is a price in this course, never maths
+  toc:
+    - file: README.md
+    - title: Part 1. The machinery
+      children:
+        - file: 00-orientation-and-the-ops-desk.ipynb
+        - file: 01-the-model-boundary.ipynb
+        - file: 02-the-tool-loop.ipynb
+        - file: 03-tracing.ipynb
+        - file: 04-evaluation.ipynb
+    - title: Part 2. Patterns of control
+      children:
+        - file: 05-workflows.ipynb
+        - file: 06-verification.ipynb
+        - file: 07-multi-agent.ipynb
+    - title: Part 3. Production
+      children:
+        - file: 08-production-controls.ipynb
+        - file: 09-security.ipynb
+        - file: 10-context-engineering.ipynb
+        - file: 11-deep-agents.ipynb
+        - file: 12-interrupt-resume-compact.ipynb
+    - title: Part 4. Interoperability
+      children:
+        - file: 13-mcp.ipynb
+        - file: 14-a2a.ipynb
+    - title: Part 5. The frameworks
+      children:
+        - file: 15-framework-thinking.ipynb
+        - file: 16-langgraph.ipynb
+        - file: 17-smolagents.ipynb
+        - file: 18-crewai.ipynb
+        - file: 19-pi.ipynb
+    - title: Part 6. Capstone
+      children:
+        - file: 20-capstone.ipynb
+    - title: Appendices
+      children:
+        - file: appendices/A-pydantic-ai.ipynb
+        - file: appendices/A-openai-agents-sdk.ipynb
+        - file: appendices/A-google-adk.ipynb
+        - file: appendices/A-microsoft-agent-framework.ipynb
+        - file: appendices/A-aws-strands.ipynb
+        - file: appendices/A-llamaindex-workflows.ipynb
+        - file: appendices/A-agno.ipynb
+        - file: appendices/R-framework-comparison.md
+        - file: appendices/R-agent-protocol-landscape.md
+    - title: Reference
+      children:
+        - file: docs/WORLD.md
+        - file: docs/CONVENTIONS.md
+        - file: docs/costs.md
+        - file: simplified_notebooks/README.md
+site:
+  template: book-theme
+  options:
+    folders: true

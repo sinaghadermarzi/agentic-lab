@@ -10,16 +10,17 @@ jobs:
     name: pytest, notebook validator, data checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
       - name: Install (base stack plus the extras the tests import)
         run: |
-          uv venv .venv --python 3.12
-          uv pip install -p .venv/bin/python -e ".[obs,mcp,a2a]"
+          uv sync --locked --python 3.12 --extra obs --extra mcp --extra a2a
+          uv lock --check --project envs/crewai
+          uv lock --check --project envs/strands
 
       - name: Static notebook validation (no execution, no network)
         run: .venv/bin/python scripts/validate_notebooks.py
@@ -34,23 +35,22 @@ jobs:
     name: chapter 19 end to end (Node)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: pi_lab/package-lock.json
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
       - name: Install
         run: |
           npm ci --prefix pi_lab
-          uv venv .venv --python 3.12
-          uv pip install -p .venv/bin/python -e ".[obs]"
+          uv sync --locked --python 3.12 --extra obs
 
       - name: pi tests (real Node subprocess, no network, no key)
         run: .venv/bin/python -m pytest tests/test_pi.py tests/test_pi_e2e.py -q

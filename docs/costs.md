@@ -3,12 +3,12 @@
 ## Estimate for the current defaults
 
 **Whole course, cold, one pass: about $0.06.** Cached reruns are free. Defaults are
-`openrouter/google/gemma-4-31b-it` (`MODEL`), `openrouter/anthropic/claude-opus-5.5` (`STRONG_MODEL`)
+`openrouter/google/gemma-4-31b-it` (`MODEL`), `openrouter/anthropic/claude-opus-5.6` (`STRONG_MODEL`)
 and `max_tokens=1024`. This is an estimate: no full sweep has been run on these models yet.
 
 | Part | Estimate | Basis |
 |---|---|---|
-| Chapter 06 | ~$0.03 | Two live runs of its code cost $0.022 and $0.029, nearly all of it 5-6 Opus calls |
+| Chapter 06 | ~$0.03 | Two live runs of its code cost $0.022 and $0.029, nearly all of it 5-6 Opus calls (on Opus 5.5, same list price) |
 | Everything else | ~$0.03 | The DeepSeek V3.2 sweep below (~$0.14 with chapter 19), scaled by about 0.2 |
 
 The scaling factor comes from running chapter 04's triage agent once over its 12 dev tickets
@@ -24,7 +24,7 @@ That is a ratio of 0.15, rounded up to 0.2 because the sample is small and cover
 
 `max_tokens` is a ceiling, not a charge: only generated tokens are billed.
 
-List prices per 1M tokens (OpenRouter, 2026-12-31): Gemma 4 31B $0.08 in / $0.13 out, Opus 5.5
+List prices per 1M tokens (OpenRouter, 2026-12-31): Gemma 4 31B $0.08 in / $0.13 out, Opus 5.6
 $4 / $20, DeepSeek V3.2 $0.26 / $0.38.
 
 ## Measured sweep on the previous default (DeepSeek V3.2)

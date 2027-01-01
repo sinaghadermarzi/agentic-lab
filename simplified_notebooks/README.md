@@ -21,9 +21,8 @@ against 68k across the 21 chapters) and fewer cells per notebook.
 | Validation | `scripts/validate_notebooks.py` enforces the skeleton and sentinel drift | Not validated: these are reading copies, not the contract |
 | Build-then-import | The chapter is where the `shoplab` code is first written | Imports `shoplab`; shows the key pieces but does not rebuild every one |
 
-Everything else is shared: `.env`, the disk cache, the data in `data/`, the extras table in the
-main README (the same chapters need the same `pip install -e ".[...]"` extras and ch18 still needs
-the `agentic-lab-crewai` kernel).
+Everything else is shared: `.env`, the disk cache, the data in `data/`, the setup in the
+main README (ch18 still needs the `agentic-lab-crewai` kernel).
 
 ## Running them
 

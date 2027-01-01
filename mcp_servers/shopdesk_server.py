@@ -14,12 +14,9 @@ call them over a stdio transport:
 - **Prompt** (a reusable message template): ``triage_ticket`` -- the ops-desk
   triage instructions, parameterised by order and reason.
 
-Why FastMCP from ``mcp`` 1.x and not 2.x: ``pip install mcp`` now pulls the
-reworked 2.x line, which renamed the high-level server class from ``FastMCP``
-to ``MCPServer``; the MCP Python SDK README itself advises pinning ``mcp<2``
-(``mcp>=1.28,<2``) until you migrate, and the agent ecosystem the course
-touches (arize-phoenix, agent-framework-core, crewai, strands-agents) all pin
-``mcp<2`` too. See docs/citations.json and chapter 13.
+``MCPServer`` is the MCP Python SDK 2.x server class (1.x called it ``FastMCP``).
+It speaks protocol revision 2026-07-28, which has no opening handshake, and still
+answers ``initialize`` from older clients. See chapter 13.
 
 Run it directly for a stdio server:  python mcp_servers/shopdesk_server.py
 The data directory is found by ``shoplab.world`` relative to the installed
@@ -27,7 +24,8 @@ package, so this works unchanged when a notebook launches it as a subprocess
 from any working directory (no SHOPLAB_DATA needed).
 """
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
 
 from shoplab import world
 from shoplab.tools import standard_tools
@@ -38,7 +36,7 @@ from shoplab.tools import standard_tools
 # subprocess spawned by an nbclient-run notebook.
 _STD = standard_tools()
 
-mcp = FastMCP(
+mcp = MCPServer(
     "larkspur-shopdesk",
     instructions=(
         "The Larkspur Outfitters ops desk over MCP. Use the tools to look up "
@@ -50,7 +48,7 @@ mcp = FastMCP(
 
 
 # --- Tools -----------------------------------------------------------------
-# Thin wrappers over shoplab. FastMCP builds each tool's input schema from the
+# Thin wrappers over shoplab. MCPServer builds each tool's input schema from the
 # type hints, so the annotations below are load-bearing.
 
 @mcp.tool()
@@ -86,16 +84,17 @@ def refund_preview(order_id: str, amount_usd: float) -> dict:
     """Preview a refund against an order without committing it.
 
     isError demo: a *tool-execution* error. If the order is unknown or the
-    amount exceeds the order total this raises, and FastMCP reports it inside
+    amount exceeds the order total this raises, and MCPServer reports it inside
     the tool result with ``isError: true`` (the model sees the message and can
-    recover) -- it is NOT a protocol-level JSON-RPC error.
+    recover) -- it is NOT a protocol-level JSON-RPC error. Only a ``ToolError``
+    message reaches the model; any other exception is reported without its text.
     """
     order = _STD["get_order"].fn(order_id)
     if "error" in order:
-        raise ValueError(order["error"])
+        raise ToolError(order["error"])
     total = order["total_usd"]
     if amount_usd > total:
-        raise ValueError(
+        raise ToolError(
             f"refund {amount_usd:.2f} exceeds order total {total:.2f}")
     return {"order_id": order_id, "amount_usd": round(amount_usd, 2),
             "order_total_usd": total, "within_total": True}
@@ -118,7 +117,7 @@ def policy_document(policy_id: str) -> str:
     for p in world.load_policies():
         if p["id"] == policy_id:
             return f"{p['title']}\n\n{p['text']}"
-    raise ValueError(f"no such policy {policy_id}")
+    raise ResourceNotFoundError(f"no such policy {policy_id}")
 
 
 # --- Prompt ----------------------------------------------------------------

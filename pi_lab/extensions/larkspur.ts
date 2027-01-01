@@ -12,7 +12,6 @@
 // shoplab.pi.pi_cli / pi_rpc pass exactly those flags (plus the isolation set).
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import type { TSchema } from "@earendil-works/pi-ai";
 import { callDesk, deskCatalog, deskProvider, SYSTEM } from "../desk.ts";
 
 const MAX_TURNS = Number(process.env.DESK_MAX_TURNS ?? 8);
@@ -32,7 +31,7 @@ export default async function larkspur(pi: ExtensionAPI): Promise<void> {
       name: tool.name,
       label: tool.name,
       description: tool.description,
-      parameters: tool.parameters as unknown as TSchema,
+      parameters: tool.parameters,
       async execute(_toolCallId, params) {
         const text = await callDesk(tool.name, params);
         const value: unknown = JSON.parse(text);

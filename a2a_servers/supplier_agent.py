@@ -25,7 +25,7 @@ SKU (no randomness, no model call) -- so the chapter's assertions are stable and
 reruns are free. The catalog of valid SKUs comes from ``shoplab.world`` so the
 supplier and the retailer always agree on what exists.
 
-The a2a-sdk (1.1.x) shipped here is the protobuf-typed v1.x line: ``AgentCard``,
+The a2a-sdk shipped here is the protobuf-typed v1.x line: ``AgentCard``,
 ``AgentSkill``, ``Message`` etc. are protobuf messages and ``TaskState`` is a
 protobuf enum whose members are spelled ``TASK_STATE_INPUT_REQUIRED`` and so on.
 

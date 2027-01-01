@@ -33,7 +33,7 @@ The point of building the un-branded version first is that every framework featu
 | `Checkpoint.save` / resume | `shoplab.controls` (ch08) | LangGraph checkpointer + store; PydanticAI `DeferredToolRequests`; pi's JSONL session tree |
 | `run_subagent` policy firewall | `shoplab.loop` (ch07, ch11) | LangGraph subgraph, CrewAI crew, `deepagents` |
 | `context.compact` | `shoplab.context` (ch10) | LangGraph `add_messages` reducer, framework memory managers, pi compaction entries |
-| Tool bridge over the wire | `mcp_servers/` (ch13) | MCP `FastMCP` server + client; pi's JSON and RPC modes (JSONL over stdio) |
+| Tool bridge over the wire | `mcp_servers/` (ch13) | MCP `MCPServer` + `Client`; pi's JSON and RPC modes (JSONL over stdio) |
 | `DeskBridge` model door + tool door | `shoplab.bridge` (ch19) | an OpenAI-compatible endpoint; a pi-ai custom provider |
 
 ## The micro-world
@@ -55,18 +55,18 @@ every chapter lives in [`simplified_notebooks/`](simplified_notebooks/README.md)
 
 ## Setup
 
-Requires Python **>= 3.12** (arize-phoenix 20.x crashes on import under 3.11).
+Requires [uv](https://docs.astral.sh/uv/) and Python **>= 3.12** (uv fetches Python if you lack it).
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[obs]"
+uv sync --extra all     # the whole course, at the versions in uv.lock
+source .venv/bin/activate
 cp .env.example .env    # then add your OPENROUTER_API_KEY
 jupyter lab
 ```
 
 **One `.env` for the whole course.** The single required key is `OPENROUTER_API_KEY` — the default
 models route through OpenRouter. `MODEL` and `STRONG_MODEL` are optional; unset, they fall back to
-`openrouter/google/gemma-4-31b-it` and `openrouter/anthropic/claude-opus-5.5`. Any LiteLLM provider
+`openrouter/google/gemma-4-31b-it` and `openrouter/anthropic/claude-opus-5.6`. Any LiteLLM provider
 string works (`openai/gpt-4o-mini`, `openrouter/google/gemini-2.5-flash-lite`, ...), so you can point
 a single variable anywhere. The `.env` variables are the same as in the sibling course
 [dspy-lab](https://github.com/sinaghadermarzi/dspy-lab), so one `.env` file serves both repos.
@@ -115,7 +115,7 @@ deep agent that composes them all.
 
 | # | Title | What you learn | Cost |
 |---|---|---|---|
-| 13 | MCP: the wire format, then the SDK | The `initialize` handshake, `tools/list`, `tools/call`, then `FastMCP` | < $0.01 |
+| 13 | MCP: the wire format, then the SDK | Stateless requests, `server/discover`, `tools/list`, `tools/call`, then the SDK's `MCPServer` and `Client` | < $0.01 |
 | 14 | A2A: agents as peers | Agent Cards, the task lifecycle, a supplier agent over HTTP | < $0.01 |
 
 **Part 5 — The frameworks.** Hold your machinery up against the libraries the field reaches for, then
@@ -126,7 +126,7 @@ against a minimal TypeScript harness built to be extended rather than configured
 | 15 | Framework thinking: what they buy, and the archetypes | The five archetypes; a requirement-to-framework checklist | < $0.01 |
 | 16 | LangGraph: the graph archetype | Graph state, checkpointer, and `interrupt` vs. your own | < $0.01 |
 | 17 | smolagents: code as action | CodeAct — the one execution model you did not build by hand | < $0.01 |
-| 18 | CrewAI: the team archetype (and a lesson in dependency pins) | A crew of scoped roles; why it needs its own venv | < $0.01 |
+| 18 | CrewAI: the team archetype (and a lesson in dependency pins) | A crew of scoped roles; why it needs its own environment | < $0.01 |
 | 19 | pi: a minimal harness, from the wire to extensions | pi's four layers (`pi-ai`, `pi-agent-core`, the harness, extensions) mapped onto your machinery; a pi extension for the desk | < $0.01 |
 
 **Part 6 — Capstone.**
@@ -153,44 +153,33 @@ pol-restocking / $170.99`) so you can compare frameworks on one problem, plus tw
 | File | What it covers |
 |---|---|
 | [`A-pydantic-ai.ipynb`](appendices/A-pydantic-ai.ipynb) | PydanticAI — the typed agent loop |
-| [`A-openai-agents-sdk.ipynb`](appendices/A-openai-agents-sdk.ipynb) | OpenAI Agents SDK — model-driven loop, gated (isolated venv) |
+| [`A-openai-agents-sdk.ipynb`](appendices/A-openai-agents-sdk.ipynb) | OpenAI Agents SDK — model-driven loop, gated |
 | [`A-google-adk.ipynb`](appendices/A-google-adk.ipynb) | Google ADK — agent, runner, and session |
 | [`A-microsoft-agent-framework.ipynb`](appendices/A-microsoft-agent-framework.ipynb) | Microsoft Agent Framework — the same triage, gated |
-| [`A-aws-strands.ipynb`](appendices/A-aws-strands.ipynb) | AWS Strands — model-driven and gated (isolated venv) |
+| [`A-aws-strands.ipynb`](appendices/A-aws-strands.ipynb) | AWS Strands — model-driven and gated (own environment) |
 | [`A-llamaindex-workflows.ipynb`](appendices/A-llamaindex-workflows.ipynb) | LlamaIndex Workflows — fixed control flow as events |
 | [`A-agno.ipynb`](appendices/A-agno.ipynb) | Agno — the batteries-included agent |
 | [`R-framework-comparison.md`](appendices/R-framework-comparison.md) | Ten libraries in one table, with resolver evidence |
 | [`R-agent-protocol-landscape.md`](appendices/R-agent-protocol-landscape.md) | MCP, A2A, AG-UI, AP2, and the rest as one stack |
 
-## Extras: install before these chapters
+## Environments
 
-The base install (`pip install -e ".[obs]"`) covers chapters 00–10 and 12. Some chapters open with a
-standardized install box. Follow the sequence; no judgement calls.
+`uv sync --extra all` covers every chapter and appendix except the three rows below.
 
-| Before | Run | Notes |
+| Before | Run once, from the repo root | Notes |
 |---|---|---|
-| ch11, ch16 | `pip install -e ".[langgraph]"` | main venv |
-| ch13, ch20 | `pip install -e ".[mcp]"` | main venv |
-| ch14, ch20 | `pip install -e ".[a2a]"` | main venv |
-| ch17 | `pip install -e ".[smolagents]"` | main venv |
-| ch19 | Node.js >= 22.19, then `npm ci --prefix pi_lab` | Node, not pip: the pinned pi 1.4.0 packages land in `pi_lab/node_modules`; nothing global, nothing in `~/.pi` |
-| appendices | `pip install -e ".[pydantic-ai]"`, `[adk]`, `[msaf]`, `[llamaindex]`, `[agno]` | main venv; each appendix opens with its own install box (the three venv-only ones are listed below) |
+| ch18 (CrewAI) | `uv run --project envs/crewai python -m ipykernel install --prefix .venv --name agentic-lab-crewai` | then pick the kernel `agentic-lab-crewai` |
+| A-aws-strands | `uv run --project envs/strands python -m ipykernel install --prefix .venv --name agentic-lab-strands` | then pick the kernel `agentic-lab-strands` |
+| ch19 (pi) | Node.js >= 22.19, then `npm ci --prefix pi_lab` | the pinned pi 1.12.0 packages land in `pi_lab/node_modules`; nothing global, nothing in `~/.pi` |
 
-Three notebooks — **ch18 (CrewAI)**, **A-aws-strands**, **A-openai-agents-sdk** — have
-resolver-proven dependency conflicts with the main stack and must run in their own venv with a
-registered kernel. Set each up once (substitute `crewai` / `strands` / `openai-agents`):
-
-```bash
-python -m venv .venv-crewai && . .venv-crewai/bin/activate
-pip install -e ".[crewai]"
-python -m ipykernel install --user --name agentic-lab-crewai
-```
-
-Then pick the kernel `agentic-lab-crewai` (or `-strands` / `-openai-agents`) for that notebook. The
-conflicts are real, not tidiness: CrewAI downgrades `mcp`, `pydantic`, and `openai`; Strands caps
-`litellm<=1.95` below the course pin; OpenAI Agents needs `openai>=3` where the main stack pins
-`openai<3`. The exact pins and observed versions are in
+CrewAI and Strands cap shared packages below what the rest of the course runs (CrewAI needs `openai<3` and
+`httpx` 0.28; Strands needs `litellm<1.114` and `mcp<2.4`). Each is its own uv project under [`envs/`](envs/), with its
+own lockfile and environment, and imports this repo's `shoplab` in place. The command builds the
+environment and registers its Jupyter kernel in one go. The versions behind this are in
 [`appendices/R-framework-comparison.md`](appendices/R-framework-comparison.md).
+
+To move everything to the newest releases later: `uv lock --upgrade && uv sync --extra all`, and the same
+with `--project envs/crewai` and `--project envs/strands`.
 
 ## Observability
 
@@ -206,39 +195,39 @@ Phoenix running.
 ```
 agentic-lab/
 ├── 00-orientation-and-the-ops-desk.ipynb ... 20-capstone.ipynb   # the 21 numbered chapters
-├── simplified_notebooks/ # a shorter, plainer version of each of the 21 chapters (same shop, same package)
 ├── appendices/           # 7 framework appendices (A-*.ipynb) + 2 reference pages (R-*.md)
 ├── simplified_notebooks/ # a shorter, plainer twin of each chapter (see its README)
 ├── src/shoplab/          # the package you build across the course (loop, tools, controls, ...)
 ├── data/                 # the hand-authored micro-world: products, orders, tickets, policies (JSON)
 ├── mcp_servers/          # the shop's tools exposed over MCP (ch13)
 ├── a2a_servers/          # the supplier peer agent over A2A (ch14)
-├── pi_lab/               # ch19's TypeScript side: pinned pi 1.4.0 + the desk scripts and extension
+├── pi_lab/               # ch19's TypeScript side: pinned pi 1.12.0 + the desk scripts and extension
 ├── scripts/              # validate_notebooks, check_data, execute_notebooks, strip_outputs, preflight, api_audit
 ├── tests/                # pytest suite guarding shoplab + the data invariants
 ├── docs/                 # CONVENTIONS.md, WORLD.md, costs.md, citations.json
 ├── obs.py                # the Phoenix find-or-start helper
-├── _config.yml, _toc.yml # the Jupyter Book site (jupyter-book build .)
+├── myst.yml              # the Jupyter Book site (uvx jupyter-book start)
 ├── .github/workflows/    # CI (tests + validators) and the Pages build
+├── envs/                 # CrewAI and Strands: one small uv project each, with its own lockfile
+├── uv.lock               # the exact versions `uv sync` installs
 └── pyproject.toml        # base deps + every framework extra
 ```
 
 ## How this was built / quality
 
-Every chapter except the newest was executed live at `temperature=0` and its costs measured on a
-real run, not estimated; chapter 19 (pi) was verified offline — its TypeScript type-checks against
-the pinned pi 1.4.0 packages (`npm run typecheck --prefix pi_lab`), and every layer it teaches (the
+Every chapter was executed live at `temperature=0`. Chapter 19 (pi) is also verified offline: its TypeScript type-checks against
+the pinned pi 1.12.0 packages (`npm run typecheck --prefix pi_lab`), and every layer it teaches (the
 pi-ai stream, the agent loop and its hooks, the SDK session, and the pi CLI in JSON and RPC mode)
 runs end to end against a scripted model behind the bridge (`tests/test_pi_e2e.py`, skipped when
-Node is absent) — and awaits its first measured live run. The hand-built machinery is drift-checked
+Node is absent). The hand-built machinery is drift-checked
 byte-for-byte: each canonical function is marked with paired sentinels in both its home notebook and
 `src/shoplab/`, every TypeScript block chapter 19 shows is checked against the `pi_lab/` file that
-runs, and the validator fails on any divergence. **226 tests** guard the package and the data
+runs, and the validator fails on any divergence. **229 tests** guard the package and the data
 invariants (every gold ticket recomputed from the rules engine). Every claim about a framework, protocol, or tool cites a primary source
 fetched at authoring time and registered in [`docs/citations.json`](docs/citations.json) — no URL is
 written from memory. The framework comparisons are engineering facts from our own resolver runs, not
 marketing copy: each library was installed against the base stack on one dated pass, and what
-actually happened — which co-installed, which forced its own venv, and why — is recorded with the
+actually happened — which co-installed, which needed its own environment, and why — is recorded with the
 observed versions.
 
 ## Sources
@@ -251,7 +240,7 @@ and [`appendices/R-agent-protocol-landscape.md`](appendices/R-agent-protocol-lan
 ## Tests and CI
 
 Every push runs `scripts/validate_notebooks.py`, `scripts/check_data.py` and the pytest suite, plus the
-chapter 19 end-to-end tests under Node 22 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+chapter 19 end-to-end tests under Node 24 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 Locally:
 
 ```bash

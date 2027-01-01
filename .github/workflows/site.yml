@@ -21,21 +21,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v7
         with:
-          enable-cache: true
+          node-version: 24
 
-      - name: Install Jupyter Book
-        run: |
-          uv venv .venv --python 3.12
-          uv pip install -p .venv/bin/python "jupyter-book<2"
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false   # nothing here is keyed on a lockfile
 
       - name: Build
-        run: .venv/bin/jupyter-book build .
+        run: uvx "jupyter-book>=2.2,<3" build --html
+        env:
+          BASE_URL: /${{ github.event.repository.name }}
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _build/html
 
@@ -47,4 +48,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -1,6 +1,6 @@
 # pi_lab — chapter 19's TypeScript side
 
-The Node half of [`19-pi.ipynb`](../19-pi.ipynb): pi 1.4.0 (`@earendil-works/pi-ai`,
+The Node half of [`19-pi.ipynb`](../19-pi.ipynb): pi 1.12.0 (`@earendil-works/pi-ai`,
 `pi-agent-core`, `pi-coding-agent`), pinned exactly, driving the Larkspur desk through the Python
 desk bridge (`shoplab.bridge.DeskBridge`).
 

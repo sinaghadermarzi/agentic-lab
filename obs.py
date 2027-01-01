@@ -71,9 +71,9 @@ def enable_phoenix(port: int = 6006):
     """Find or start Phoenix, then route LiteLLM traces to it under the dated project."""
 
     import importlib.util
-    if importlib.util.find_spec("phoenix") is None:     # isolated framework venvs omit it
+    if importlib.util.find_spec("phoenix") is None:     # envs/crewai and envs/strands omit it
         print("obs: phoenix not installed in this environment — tracing skipped "
-              "(this notebook runs in an isolated venv; see the install box)")
+              "(this notebook has its own environment; see the install box)")
         return None
 
     def is_ours(p):                                     # any healthy Phoenix will do:
