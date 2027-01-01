@@ -66,15 +66,19 @@ jupyter lab
 
 **One `.env` for the whole course.** The single required key is `OPENROUTER_API_KEY` — the default
 models route through OpenRouter. `MODEL` and `STRONG_MODEL` are optional; unset, they fall back to
-`openrouter/deepseek/deepseek-v3.2` and `openrouter/deepseek/deepseek-v4-flash`. Any LiteLLM provider
+`openrouter/google/gemma-4-31b-it` and `openrouter/anthropic/claude-opus-5.5`. Any LiteLLM provider
 string works (`openai/gpt-4o-mini`, `openrouter/google/gemini-2.5-flash-lite`, ...), so you can point
-a single variable anywhere. The `.env` contract is byte-for-byte identical to the sibling course
+a single variable anywhere. The `.env` variables are the same as in the sibling course
 [dspy-lab](https://github.com/sinaghadermarzi/dspy-lab), so one `.env` file serves both repos.
+
+**Rate limits.** OpenRouter temporarily caps new accounts at a low request rate on some paid models
+(`openai/gpt-6-luna` is one, at 20 per minute). If a cell stops with `RateLimitError`, wait a minute and
+rerun it: finished LiteLLM calls replay from the disk cache.
 
 ## Curriculum
 
-Costs are the dollar figure read off the model responses on a first, cold run; every cached rerun is
-free. Full breakdown in [`docs/costs.md`](docs/costs.md).
+Costs are estimates for a first, cold run on the default models; every cached rerun is free. Method
+and breakdown in [`docs/costs.md`](docs/costs.md).
 
 **Part 1 — The machinery.** Build the core: a live call, the structured-output boundary, the tool
 loop, tracing, and evaluation.
@@ -82,58 +86,58 @@ loop, tracing, and evaluation.
 | # | Title | What you learn | Cost |
 |---|---|---|---|
 | 00 | Orientation: the course, the shop, your first live call | First live `litellm.completion`, the disk cache, loading the micro-world | < $0.01 |
-| 01 | The model boundary: prompts as interfaces, JSON as a contract | Prompts as APIs; `parse_json_loose` as the model/code seam | $0.001 |
-| 02 | The tool loop: ReAct by hand, twice | `run_agent`, the tool registry, the `Ledger`, ReAct built from scratch | $0.01 |
-| 03 | Tracing: build the spans, then meet Phoenix | A `Span` tracer by hand, then the same data in Phoenix | $0.002 |
-| 04 | Evaluation: gold labels, decision accuracy, catching regressions | `score_ticket`, decision accuracy, and a regression harness | $0.02 |
+| 01 | The model boundary: prompts as interfaces, JSON as a contract | Prompts as APIs; `parse_json_loose` as the model/code seam | < $0.01 |
+| 02 | The tool loop: ReAct by hand, twice | `run_agent`, the tool registry, the `Ledger`, ReAct built from scratch | < $0.01 |
+| 03 | Tracing: build the spans, then meet Phoenix | A `Span` tracer by hand, then the same data in Phoenix | < $0.01 |
+| 04 | Evaluation: gold labels, decision accuracy, catching regressions | `score_ticket`, decision accuracy, and a regression harness | < $0.01 |
 
 **Part 2 — Patterns of control.** When to take the loop away from the model, and how to compose more
 than one agent.
 
 | # | Title | What you learn | Cost |
 |---|---|---|---|
-| 05 | Workflows: when fixed control flow beats an agent | Fixed control flow vs. an agent; parallel fan-out | $0.02 |
-| 06 | Verification: draft, critique, revise | The draft/critique/revise loop and a verifier gate | $0.001 |
-| 07 | Multi-agent: supervisor, tools-that-are-agents, handoffs | Router, sub-agents-as-tools, and handoffs | $0.01 |
+| 05 | Workflows: when fixed control flow beats an agent | Fixed control flow vs. an agent; parallel fan-out | < $0.01 |
+| 06 | Verification: draft, critique, revise | The draft/critique/revise loop and a verifier gate | ~$0.03 |
+| 07 | Multi-agent: supervisor, tools-that-are-agents, handoffs | Router, sub-agents-as-tools, and handoffs | < $0.01 |
 
 **Part 3 — Production.** Budgets, gates, checkpoints, injection defense, context management, and a
 deep agent that composes them all.
 
 | # | Title | What you learn | Cost |
 |---|---|---|---|
-| 08 | Production controls: budgets, checkpoints, approval gates | `Budget`, `Checkpoint`, and the `require_approval` gate | $0.01 |
-| 09 | Security: prompt injection through tool results | Injection through tool output; defenses that hold | $0.02 |
-| 10 | Context engineering: why flat loops die | `context.compact` and the `ContextLedger` | $0.01 |
-| 11 | A deep agent, end to end | Composing loop + firewall + gate + budget into one agent | $0.03 |
-| 12 | Interrupt, resume, compact: the ops story | A durable, pausable, resumable run | $0.01 |
+| 08 | Production controls: budgets, checkpoints, approval gates | `Budget`, `Checkpoint`, and the `require_approval` gate | < $0.01 |
+| 09 | Security: prompt injection through tool results | Injection through tool output; defenses that hold | < $0.01 |
+| 10 | Context engineering: why flat loops die | `context.compact` and the `ContextLedger` | < $0.01 |
+| 11 | A deep agent, end to end | Composing loop + firewall + gate + budget into one agent | < $0.01 |
+| 12 | Interrupt, resume, compact: the ops story | A durable, pausable, resumable run | < $0.01 |
 
 **Part 4 — Interoperability.** Point the desk outward, still by hand.
 
 | # | Title | What you learn | Cost |
 |---|---|---|---|
-| 13 | MCP: the wire format, then the SDK | The `initialize` handshake, `tools/list`, `tools/call`, then `FastMCP` | $0.02 |
-| 14 | A2A: agents as peers | Agent Cards, the task lifecycle, a supplier agent over HTTP | $0.01 |
+| 13 | MCP: the wire format, then the SDK | The `initialize` handshake, `tools/list`, `tools/call`, then `FastMCP` | < $0.01 |
+| 14 | A2A: agents as peers | Agent Cards, the task lifecycle, a supplier agent over HTTP | < $0.01 |
 
 **Part 5 — The frameworks.** Hold your machinery up against the libraries the field reaches for, then
 against a minimal TypeScript harness built to be extended rather than configured.
 
 | # | Title | What you learn | Cost |
 |---|---|---|---|
-| 15 | Framework thinking: what they buy, and the archetypes | The five archetypes; a requirement-to-framework checklist | $0.01 |
-| 16 | LangGraph: the graph archetype | Graph state, checkpointer, and `interrupt` vs. your own | $0.03 |
-| 17 | smolagents: code as action | CodeAct — the one execution model you did not build by hand | $0.02 |
-| 18 | CrewAI: the team archetype (and a lesson in dependency pins) | A crew of scoped roles; why it needs its own venv | $0.01 |
-| 19 | pi: a minimal harness, from the wire to extensions | pi's four layers (`pi-ai`, `pi-agent-core`, the harness, extensions) mapped onto your machinery; a pi extension for the desk | ~$0.02 (est.) |
+| 15 | Framework thinking: what they buy, and the archetypes | The five archetypes; a requirement-to-framework checklist | < $0.01 |
+| 16 | LangGraph: the graph archetype | Graph state, checkpointer, and `interrupt` vs. your own | < $0.01 |
+| 17 | smolagents: code as action | CodeAct — the one execution model you did not build by hand | < $0.01 |
+| 18 | CrewAI: the team archetype (and a lesson in dependency pins) | A crew of scoped roles; why it needs its own venv | < $0.01 |
+| 19 | pi: a minimal harness, from the wire to extensions | pi's four layers (`pi-ai`, `pi-agent-core`, the harness, extensions) mapped onto your machinery; a pi extension for the desk | < $0.01 |
 
 **Part 6 — Capstone.**
 
 | # | Title | What you learn | Cost |
 |---|---|---|---|
-| 20 | Capstone: the whole desk, end to end | The morning queue, wired through MCP + A2A + every control | $0.02 |
+| 20 | Capstone: the whole desk, end to end | The morning queue, wired through MCP + A2A + every control | < $0.01 |
 
-**Whole course: under $0.30 on a first live run** — a full cold sweep of the 27 notebooks that
-existed on 2026-08-15 measured **~$0.12** of metered spend ([docs/costs.md](docs/costs.md)); chapter
-19, added later, is estimated at ~$0.02 and not yet in that sweep. Cached reruns are free.
+**Whole course: about $0.06 on a first live run (estimated)**, roughly half of it the Opus grader in
+chapter 06. The estimate scales a full sweep measured on the previous default, DeepSeek V3.2, by a
+small side-by-side sample ([docs/costs.md](docs/costs.md)). Cached reruns are free.
 
 ### Simplified notebooks
 

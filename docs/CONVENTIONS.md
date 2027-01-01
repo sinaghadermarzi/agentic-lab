@@ -3,15 +3,20 @@
 Normative for every notebook and module in this repo. `scripts/validate_notebooks.py` enforces
 the machine-checkable parts. The conventions mirror the sibling course
 [`dspy-lab`](https://github.com/sinaghadermarzi/dspy-lab) so that **one `.env` serves both
-repos** — same variable names, same defaults, same setup rhythm.
+repos** — same variable names, same setup rhythm.
 
 ## Model configuration
 
 - The one required secret: `OPENROUTER_API_KEY`.
 - `MODEL` / `STRONG_MODEL` are LiteLLM provider strings; unset means exactly these defaults:
-  `openrouter/deepseek/deepseek-v3.2` and `openrouter/deepseek/deepseek-v4-flash`.
+  `openrouter/google/gemma-4-31b-it` and `openrouter/anthropic/claude-opus-5.5`.
 - The whole course runs at `temperature=0` (the config cell sets `TEMPERATURE = 0`; every call
   passes it). Only a deliberately-contrastive demo may use another temperature, stated inline.
+  Models that do not support the setting, like the default `STRONG_MODEL`, have it dropped by
+  `litellm.drop_params`.
+- `shoplab.llm.complete` defaults to `max_tokens=1024`. On reasoning models, like the
+  default `STRONG_MODEL`, thinking counts toward this limit, so do not set a lower one: replies can
+  come back empty.
 - Python **>= 3.12** (arize-phoenix 20.x crashes on import under 3.11).
 
 ## The frozen config cell
@@ -30,8 +35,8 @@ load_dotenv(".env")   # reads OPENROUTER_API_KEY / MODEL / STRONG_MODEL (see .en
 if not os.environ.get("OPENROUTER_API_KEY"):
     os.environ["OPENROUTER_API_KEY"] = getpass.getpass("OpenRouter API key: ")
 
-MODEL = os.environ.get("MODEL", "openrouter/deepseek/deepseek-v3.2")
-STRONG_MODEL = os.environ.get("STRONG_MODEL", "openrouter/deepseek/deepseek-v4-flash")
+MODEL = os.environ.get("MODEL", "openrouter/google/gemma-4-31b-it")
+STRONG_MODEL = os.environ.get("STRONG_MODEL", "openrouter/anthropic/claude-opus-5.5")
 
 # Per-notebook override: uncomment to ignore .env here (any LiteLLM provider works).
 # MODEL = "openrouter/google/gemini-2.5-flash-lite"

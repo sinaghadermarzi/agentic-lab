@@ -37,7 +37,7 @@ export const deskModel: Model<"openai-completions"> = {
   input: ["text"],
   cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, // the Python LEDGER is the meter
   contextWindow: 128000,
-  maxTokens: 1000,
+  maxTokens: 1024,
   // Plain chat completions: no `store`, no `developer` role, `max_tokens`.
   compat: {
     supportsStore: false,

@@ -128,7 +128,7 @@ class DeskBridge:
     client, so the litellm cache key does not depend on the harness's defaults.
     """
 
-    def __init__(self, tools, *, model=None, host="127.0.0.1", port=0, max_tokens=1000):
+    def __init__(self, tools, *, model=None, host="127.0.0.1", port=0, max_tokens=1024):
         self.tools, self.model, self.max_tokens = tools, model, max_tokens
         self.calls: list[dict] = []
         self._lock = threading.Lock()

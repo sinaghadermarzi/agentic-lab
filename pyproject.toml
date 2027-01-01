@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "A hands-on Jupyter course on agentic systems: build the machinery by hand, then meet the frameworks."
 requires-python = ">=3.12"
 dependencies = [
-  "litellm>=1.96,<2",
+  "litellm>=1.96,<1.109",   # 1.109 removed the disk cache the config cell uses
+  "soundfile>=0.12",          # litellm 1.108.x imports it on every disk-cache hit without declaring it
   "diskcache>=5.6",
   "python-dotenv>=1.0",
   "jupyterlab>=4.2",
