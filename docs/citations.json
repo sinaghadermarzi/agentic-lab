@@ -35,8 +35,8 @@
     "url": "https://adk.dev/",
     "kind": "docs",
     "claim": "Official Google Agent Development Kit docs (google.github.io/adk-docs redirects here): an open-source framework for building and deploying multi-agent systems.",
-    "fetched_at": "2026-08-15",
-    "excerpt": "ADK is the open-source agent development framework that lets you build, debug, and deploy reliable AI agents at enterprise scale",
+    "fetched_at": "2027-01-01",
+    "excerpt": "ADK is Apache 2.0 open-source and model-agnostic",
     "title": "Agent Development Kit (ADK)"
   },
   {
@@ -67,17 +67,18 @@
     "url": "https://ap2-protocol.org/",
     "kind": "docs",
     "claim": "AP2 (Agent Payments Protocol, led by Google) enables AI agents to make payments on behalf of users safely and securely.",
-    "fetched_at": "2026-08-15",
-    "excerpt": "enabling gen AI agents to make payments on behalf of users, safely, securely, and in a decentralized and privacy protecting manner",
+    "fetched_at": "2027-01-01",
+    "excerpt": "use AP2 to secure payments with gen AI agents",
     "title": "AP2 - Agent Payments Protocol Documentation"
   },
   {
     "url": "https://arize.com/docs/phoenix",
     "kind": "docs",
     "claim": "Arize Phoenix is an open-source LLM tracing/observability platform whose phoenix.otel register() call sets up OpenTelemetry with auto-instrumentation (OpenInference).",
-    "fetched_at": "2026-08-15",
-    "excerpt": "collapses raw OpenTelemetry setup into a single register() call, with auto-instrumentation discovery and Phoenix-aware defaults",
-    "title": "What is Arize Phoenix?"
+    "fetched_at": "2027-01-01",
+    "excerpt": "Automatically instrument all supported libraries",
+    "title": "What is Arize Phoenix?",
+    "fetched_via": "https://arize.com/docs/phoenix/tracing/how-to-tracing/setup-tracing/setup-using-phoenix-otel"
   },
   {
     "url": "https://developers.llamaindex.ai/python/llamaagents/workflows/",
@@ -99,8 +100,8 @@
     "url": "https://docs.agno.com/",
     "kind": "docs",
     "claim": "Official Agno docs: an SDK for building agents, teams, and workflows, with AgentOS to run them in production.",
-    "fetched_at": "2026-08-15",
-    "excerpt": "Use the SDK to build agents, teams, and workflows, AgentOS to run them in production",
+    "fetched_at": "2027-01-01",
+    "excerpt": "Agno is a proactive agent platform that puts agents to work on your goals",
     "title": "Welcome to Agno"
   },
   {
@@ -115,8 +116,8 @@
     "url": "https://docs.langchain.com/oss/python/deepagents/overview",
     "kind": "docs",
     "claim": "Official deepagents docs: an agent harness with built-in file-system context management, subagent spawning, task planning, and long-term memory.",
-    "fetched_at": "2026-08-15",
-    "excerpt": "built-in capabilities for file systems for context management, subagent-spawning, and long-term memory",
+    "fetched_at": "2027-01-01",
+    "excerpt": "Agent harness for planning, subagents, and file-system context",
     "title": "Deep Agents overview - Docs by LangChain"
   },
   {
@@ -131,8 +132,8 @@
     "url": "https://docs.langchain.com/oss/python/langgraph/overview",
     "kind": "docs",
     "claim": "Official LangGraph docs: a low-level orchestration framework and runtime for long-running, stateful agents.",
-    "fetched_at": "2026-08-15",
-    "excerpt": "low-level orchestration framework and runtime for building, managing, and deploying long-running, stateful agents",
+    "fetched_at": "2027-01-01",
+    "excerpt": "low-level orchestration framework and runtime for long-running, stateful agents",
     "title": "LangGraph overview - Docs by LangChain"
   },
   {
@@ -147,8 +148,8 @@
     "url": "https://docs.litellm.ai/docs/providers",
     "kind": "docs",
     "claim": "LiteLLM routes calls by provider-prefixed model strings: the provider segment of the model string selects the backend endpoint.",
-    "fetched_at": "2026-08-15",
-    "excerpt": "Selecting openai as the provider routes your request to an OpenAI-compatible endpoint",
+    "fetched_at": "2027-01-01",
+    "excerpt": "Set the model as <prefix>/<model-name>",
     "title": "Providers - LiteLLM"
   },
   {
@@ -178,18 +179,11 @@
   {
     "url": "https://github.com/modelcontextprotocol/python-sdk",
     "kind": "docs",
-    "claim": "The official MCP Python SDK repo; its README states that pip install mcp now installs the reworked 2.x line, so projects on the 1.x API should pin mcp<2 until migrated.",
-    "fetched_at": "2026-08-15",
-    "excerpt": "Since `pip install mcp` now installs 2.x, keep a `<2` upper bound on your requirement (for example `mcp>=1.28,<2`) until you've migrated.",
-    "title": "MCP Python SDK - README"
-  },
-  {
-    "url": "https://github.com/modelcontextprotocol/python-sdk/tree/v1.x",
-    "kind": "docs",
-    "claim": "The maintained v1.x branch of the MCP Python SDK provides the FastMCP server API with the stdio transport (the API a mcp<2 pin resolves to).",
-    "fetched_at": "2026-08-15",
-    "excerpt": "from mcp.server.fastmcp import FastMCP",
-    "title": "MCP Python SDK (v1.x branch) - README"
+    "claim": "The official MCP Python SDK repo; v2 supports the 2026-07-28 protocol revision and its server class is MCPServer.",
+    "fetched_at": "2027-01-01",
+    "excerpt": "v2 supports the 2026-07-28 protocol version",
+    "title": "MCP Python SDK - README",
+    "fetched_via": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md"
   },
   {
     "url": "https://huggingface.co/docs/smolagents/guided_tour",
@@ -242,9 +236,9 @@
   {
     "url": "https://strandsagents.com/",
     "kind": "docs",
-    "claim": "Official AWS Strands Agents site: a model-driven, open-source SDK for building production AI agents in a few lines of code.",
-    "fetched_at": "2026-08-15",
-    "excerpt": "Build production-ready AI agents in a few lines of code. Model-driven, open source",
+    "claim": "Official AWS Strands Agents site: an open-source toolkit for building production AI agents, with a model-driven approach.",
+    "fetched_at": "2027-01-01",
+    "excerpt": "The open source toolkit for production AI agents",
     "title": "Strands Agents - Open Source AI Agent SDK for Python & TypeScript"
   },
   {
@@ -344,20 +338,20 @@
     "title": "Agent2Agent (A2A) Protocol Specification (v1.0.0)"
   },
   {
-    "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
-    "kind": "spec",
-    "claim": "In MCP revision 2025-11-25 (the newest revision with session initialization, the line mcp 1.x targets; 2026-07-28 made the initialize handshake legacy), the initialization phase MUST be the first interaction between client and server.",
-    "fetched_at": "2026-08-15",
-    "excerpt": "The initialization phase MUST be the first interaction between client and server",
-    "title": "Lifecycle - Model Context Protocol (2025-11-25)"
-  },
-  {
     "url": "https://modelcontextprotocol.io/specification/2026-07-28",
     "kind": "spec",
     "claim": "The latest dated MCP specification revision (2026-07-28, served by /specification/latest) defines servers exposing resources, prompts, and tools to clients.",
     "fetched_at": "2026-08-15",
     "excerpt": "Resources: Context and data, for the user or the AI model to use Prompts: Templated messages and workflows for users Tools: Functions for the AI model to execute",
     "title": "Specification - Model Context Protocol (2026-07-28)"
+  },
+  {
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+    "kind": "spec",
+    "claim": "MCP revision 2026-07-28 is stateless: it removes the initialize handshake and protocol-level sessions, and every request carries its version and client capabilities.",
+    "fetched_at": "2027-01-01",
+    "excerpt": "Make MCP stateless: remove the initialize/notifications/initialized handshake",
+    "title": "Key Changes - Model Context Protocol (2026-07-28)"
   },
   {
     "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
@@ -368,94 +362,94 @@
     "title": "Tools - Model Context Protocol (2026-07-28)"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/README.md",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/README.md",
     "kind": "docs",
-    "claim": "pi (earendil-works/pi, v1.4.0) describes itself as a minimal, extensible agent harness and deliberately ships without sub-agents or plan mode, leaving them to extensions and packages.",
-    "fetched_at": "2026-11-02",
+    "claim": "pi (earendil-works/pi, v1.12.0) describes itself as a minimal, extensible agent harness and deliberately ships without sub-agents or plan mode, leaving them to extensions and packages.",
+    "fetched_at": "2027-01-01",
     "excerpt": "Pi is a minimal, extensible agent harness that you can make your own",
-    "title": "Pi README (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/README.md"
+    "title": "Pi README (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/README.md"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/packages/ai/README.md",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/README.md",
     "kind": "docs",
     "claim": "pi-ai separates providers (which own auth and models) from API implementations (the shared wire protocols such as openai-completions); a Models collection routes each request to the provider that owns the model.",
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2027-01-01",
     "excerpt": "Providers internally share **API implementations** (the wire protocols)",
-    "title": "pi-ai README (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/packages/ai/README.md"
+    "title": "pi-ai README (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/packages/ai/README.md"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/packages/agent/README.md",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/packages/agent/README.md",
     "kind": "docs",
     "claim": "pi-agent-core's beforeToolCall hook runs after argument validation and can block a call; finishTurn replaced the removed shouldStopAfterTurn hook; steer/followUp queue messages into a running agent.",
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2027-01-01",
     "excerpt": "The `beforeToolCall` hook runs after `tool_execution_start` and validated argument parsing",
-    "title": "pi-agent-core README (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/packages/agent/README.md"
+    "title": "pi-agent-core README (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/packages/agent/README.md"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/how-pi-works.md",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/how-pi-works.md",
     "kind": "docs",
     "claim": "pi sessions are trees of JSONL entries; compaction inserts a summary entry that replaces older messages in later requests while the original entries remain in the session tree.",
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2027-01-01",
     "excerpt": "Compaction inserts a summary entry that replaces older messages in subsequent model requests",
-    "title": "How Pi Works (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/packages/coding-agent/docs/how-pi-works.md"
+    "title": "How Pi Works (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/packages/coding-agent/docs/how-pi-works.md"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/extensions.md",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/extensions.md",
     "kind": "docs",
     "claim": "pi extensions are TypeScript modules exporting a factory that receives ExtensionAPI; they run inside the pi process with its operating-system permissions.",
-    "fetched_at": "2026-11-02",
-    "excerpt": "Extensions are TypeScript modules that add executable behavior to Pi",
-    "title": "Extensions (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/packages/coding-agent/docs/extensions.md"
+    "fetched_at": "2027-01-01",
+    "excerpt": "Extensions are TypeScript modules that extend Pi's behavior",
+    "title": "Extensions (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/packages/coding-agent/docs/extensions.md"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/rpc-extension-ui.md",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/rpc-extension-ui.md",
     "kind": "docs",
     "claim": "In RPC mode, extension dialog methods such as confirm emit an extension_ui_request on stdout and block until the client answers with a matching extension_ui_response on stdin.",
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2027-01-01",
     "excerpt": "block until the client sends back an `extension_ui_response` on stdin with the matching `id`",
-    "title": "RPC Extension UI (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/packages/coding-agent/docs/rpc-extension-ui.md"
+    "title": "RPC Extension UI (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/packages/coding-agent/docs/rpc-extension-ui.md"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/session-format.md",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/session-format.md",
     "kind": "spec",
     "claim": "pi session files are JSONL whose entries form a tree through id/parentId fields, enabling in-place branching.",
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2027-01-01",
     "excerpt": "Session entries form a tree structure via `id`/`parentId` fields",
-    "title": "Session File Format (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/packages/coding-agent/docs/session-format.md"
+    "title": "Session File Format (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/packages/coding-agent/docs/session-format.md"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/cli.md",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/cli.md",
     "kind": "docs",
     "claim": "The pi CLI's default tools are read, bash, edit and write; --no-builtin-tools disables them while keeping extension and custom tools.",
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2027-01-01",
     "excerpt": "Disables default built-in tools while retaining extension and custom tools",
-    "title": "Command Line (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/packages/coding-agent/docs/cli.md"
+    "title": "Command Line (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/packages/coding-agent/docs/cli.md"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/security.md",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/docs/security.md",
     "kind": "docs",
     "claim": "Project trust does not limit what pi's tool calls can access: enabled tools use the operating-system permissions of the pi process.",
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2027-01-01",
     "excerpt": "enabled tools still use the operating-system permissions of the Pi process",
-    "title": "Security (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/packages/coding-agent/docs/security.md"
+    "title": "Security (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/packages/coding-agent/docs/security.md"
   },
   {
-    "url": "https://github.com/earendil-works/pi/blob/v1.4.0/packages/ai/src/api/openai-completions.ts",
+    "url": "https://github.com/earendil-works/pi/blob/v1.12.0/packages/ai/src/api/openai-completions.ts",
     "kind": "docs",
     "claim": "pi-ai's openai-completions client always streams and treats a stream that ends without a finish_reason as an error.",
-    "fetched_at": "2026-11-02",
+    "fetched_at": "2027-01-01",
     "excerpt": "throw new Error(\"Stream ended without finish_reason\");",
-    "title": "openai-completions.ts (v1.4.0)",
-    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.4.0/packages/ai/src/api/openai-completions.ts"
+    "title": "openai-completions.ts (v1.12.0)",
+    "fetched_via": "https://raw.githubusercontent.com/earendil-works/pi/v1.12.0/packages/ai/src/api/openai-completions.ts"
   },
   {
     "url": "https://registry.npmjs.org/@mariozechner/pi-coding-agent",
@@ -464,5 +458,13 @@
     "fetched_at": "2026-11-02",
     "excerpt": "please use @earendil-works/pi-coding-agent instead going forward",
     "title": "npm registry: @mariozechner/pi-coding-agent"
+  },
+  {
+    "url": "https://docs.astral.sh/uv/",
+    "kind": "docs",
+    "claim": "uv is a Python package and project manager with a universal lockfile; it also installs Python versions.",
+    "fetched_at": "2027-01-01",
+    "excerpt": "Provides comprehensive project management, with a universal lockfile",
+    "title": "uv"
   }
 ]

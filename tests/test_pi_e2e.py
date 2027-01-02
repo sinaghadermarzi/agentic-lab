@@ -1,4 +1,4 @@
-"""Chapter 19 end to end: the real pi 1.4.0 packages, a scripted model.
+"""Chapter 19 end to end: the real pi 1.12.0 packages, a scripted model.
 
 Every layer the chapter teaches runs here as a real Node subprocess -- pi-ai's
 stream, agent-core's loop and hooks, the SDK's file-backed session, and the pi

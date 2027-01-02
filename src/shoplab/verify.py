@@ -17,7 +17,7 @@ import shoplab.rules
 
 # The grader's default: a model a cut above the one under test. STRONG_MODEL
 # (from .env) overrides it; unset or empty falls back to this course default.
-DEFAULT_STRONG_MODEL = "openrouter/deepseek/deepseek-v4-flash"
+DEFAULT_STRONG_MODEL = "openrouter/anthropic/claude-opus-5.6"
 
 _JUDGE_SYSTEM = (
     "You are a strict grader. Read the question, the candidate answer, and the "

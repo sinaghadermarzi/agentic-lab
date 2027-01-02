@@ -143,7 +143,7 @@ def test_streaming_chat_goes_through_complete_and_the_ledger(monkeypatch, bridge
     # the request reached litellm through shoplab.llm.complete, course defaults intact
     kw = fake.calls[0]
     assert kw["model"] == "fake/model" and kw["temperature"] == 0
-    assert kw["max_tokens"] == 1000                      # the bridge's, not the client's
+    assert kw["max_tokens"] == 1024                      # the bridge's, not the client's
     assert kw["messages"][1] == {"role": "user", "content": "triage"}
     assert len(shoplab.llm.LEDGER) == rows_before + 1
     assert bridge.calls[-1]["door"] == "model"

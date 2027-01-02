@@ -14,7 +14,7 @@ collects zero tests counts as PASS -- the suite may not exist yet.
 
 --live confirms the environment can actually reach the outside world before an
 expensive build: one litellm.completion (MODEL env var or the course default,
-temperature=0, max_tokens=8) printing the reply and its cost, and one httpx
+temperature=0, max_tokens=1024) printing the reply and its cost, and one httpx
 GET of https://modelcontextprotocol.io/ (certifi verification, env proxies
 respected) printing the status code. Exit 1 if either fails.
 """
@@ -86,11 +86,12 @@ def run_live() -> None:
 
     try:
         import litellm
-        model = os.environ.get("MODEL", "openrouter/deepseek/deepseek-v3.2")
+        litellm.drop_params = True   # as in the notebooks' config cell
+        model = os.environ.get("MODEL", "openrouter/google/gemma-4-31b-it")
         resp = litellm.completion(
             model=model,
             messages=[{"role": "user", "content": "Reply with one word: ready"}],
-            temperature=0, max_tokens=8)
+            temperature=0, max_tokens=1024)
         reply = resp.choices[0].message.content
         try:
             cost = litellm.completion_cost(completion_response=resp)

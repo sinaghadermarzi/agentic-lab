@@ -10,7 +10,7 @@ serial only (the notebooks share one OpenRouter budget and one Phoenix server).
 
 Each notebook runs in a fresh kernel with the repo root as its working
 directory (timeout 300 s per cell). The kernel is python3 by default; a few
-notebooks that need an isolated framework venv are mapped to their registered
+notebooks that need their own environment (envs/) are mapped to their registered
 kernel in KERNEL_MAP (keyed by notebook stem), and --kernel <name> overrides
 the kernel for a single run. The committed .ipynb keeps its python3 kernelspec
 either way (strip_outputs freezes it) -- only execution swaps kernels. Wall
@@ -48,13 +48,11 @@ ERROR_MAX_LINES = 12
 ERROR_MAX_CHARS = 1500
 
 # Notebooks whose framework conflicts with the main stack execute under an
-# isolated venv's registered kernel (see docs/CONVENTIONS.md "fresh venv +
-# registered kernel"). Keyed by notebook stem; the committed kernelspec stays
+# kernel of their own environment (see docs/CONVENTIONS.md, "Own environments"). Keyed by notebook stem; the committed kernelspec stays
 # python3, only the execution kernel changes.
 KERNEL_MAP = {
     "18-crewai": "agentic-lab-crewai",
     "A-aws-strands": "agentic-lab-strands",
-    "A-openai-agents-sdk": "agentic-lab-openai-agents",
 }
 DEFAULT_KERNEL = "python3"
 

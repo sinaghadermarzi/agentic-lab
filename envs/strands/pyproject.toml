@@ -1,0 +1,12 @@
+# The AWS Strands appendix's own environment: Strands needs litellm<1.114 and mcp<2.4,
+# both below the main stack. From the repo root, this creates envs/strands/.venv and
+# registers its kernel:
+#   uv run --project envs/strands python -m ipykernel install --prefix .venv --name agentic-lab-strands
+[project]
+name = "agentic-lab-strands"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["agentic-lab", "strands-agents[litellm]>=1.72,<2"]
+
+[tool.uv.sources]
+agentic-lab = { path = "../..", editable = true }

@@ -3,16 +3,21 @@
 Normative for every notebook and module in this repo. `scripts/validate_notebooks.py` enforces
 the machine-checkable parts. The conventions mirror the sibling course
 [`dspy-lab`](https://github.com/sinaghadermarzi/dspy-lab) so that **one `.env` serves both
-repos** — same variable names, same defaults, same setup rhythm.
+repos** — same variable names, same setup rhythm.
 
 ## Model configuration
 
 - The one required secret: `OPENROUTER_API_KEY`.
 - `MODEL` / `STRONG_MODEL` are LiteLLM provider strings; unset means exactly these defaults:
-  `openrouter/deepseek/deepseek-v3.2` and `openrouter/deepseek/deepseek-v4-flash`.
+  `openrouter/google/gemma-4-31b-it` and `openrouter/anthropic/claude-opus-5.6`.
 - The whole course runs at `temperature=0` (the config cell sets `TEMPERATURE = 0`; every call
   passes it). Only a deliberately-contrastive demo may use another temperature, stated inline.
-- Python **>= 3.12** (arize-phoenix 20.x crashes on import under 3.11).
+  Models that do not support the setting, like the default `STRONG_MODEL`, have it dropped by
+  `litellm.drop_params`.
+- `shoplab.llm.complete` defaults to `max_tokens=1024`. On reasoning models, like the
+  default `STRONG_MODEL`, thinking counts toward this limit, so do not set a lower one: replies can
+  come back empty.
+- Python **>= 3.12**, installed and locked with [uv](https://docs.astral.sh/uv/).
 
 ## The frozen config cell
 
@@ -23,15 +28,16 @@ The validator compares against this text exactly:
 # === config (identical in every notebook) ===
 import os, getpass
 import litellm
-from dotenv import load_dotenv              # pip install -e ".[obs]" if this fails
+from dotenv import load_dotenv              # run "uv sync --extra all" if this fails
+from shoplab.cache import disk_cache
 
 load_dotenv(".env")   # reads OPENROUTER_API_KEY / MODEL / STRONG_MODEL (see .env.example)
 
 if not os.environ.get("OPENROUTER_API_KEY"):
     os.environ["OPENROUTER_API_KEY"] = getpass.getpass("OpenRouter API key: ")
 
-MODEL = os.environ.get("MODEL", "openrouter/deepseek/deepseek-v3.2")
-STRONG_MODEL = os.environ.get("STRONG_MODEL", "openrouter/deepseek/deepseek-v4-flash")
+MODEL = os.environ.get("MODEL", "openrouter/google/gemma-4-31b-it")
+STRONG_MODEL = os.environ.get("STRONG_MODEL", "openrouter/anthropic/claude-opus-5.6")
 
 # Per-notebook override: uncomment to ignore .env here (any LiteLLM provider works).
 # MODEL = "openrouter/google/gemini-2.5-flash-lite"
@@ -39,7 +45,7 @@ STRONG_MODEL = os.environ.get("STRONG_MODEL", "openrouter/deepseek/deepseek-v4-f
 
 TEMPERATURE = 0                             # the whole course runs at temperature 0
 litellm.drop_params = True                  # ignore params a provider does not support
-litellm.cache = litellm.Cache(type="disk", disk_cache_dir=".litellm_cache")  # reruns are ~free
+litellm.cache = disk_cache(".litellm_cache")  # reruns are ~free
 ```
 
 ## The frozen Phoenix cell
@@ -112,22 +118,27 @@ imports), so the notebook runs them with plain `node`, no build step.
 
 ## Install boxes
 
-The base install (`pip install -e ".[obs]"`) covers chapters 00–10 and 12. A chapter needing
-an extra opens with a standardized markdown "Install box" right after the title cell:
+`uv sync --extra all` installs everything except what is listed here. A chapter that uses an extra
+opens with a standardized markdown "Install box" right after the title cell:
 
-> **Before running this notebook:** `pip install -e ".[langgraph]"` (once). Everything else
-> stays the same.
+> **Before running this notebook:** `uv sync --extra all` (once; already done if you followed the
+> README). It includes ...
 
-Extras: ch11/16 `.[langgraph]`, ch13/20 `.[mcp]`, ch14/20 `.[a2a]`, ch17 `.[smolagents]`.
-Chapter 19 needs Node instead of a pip extra; its box reads:
+Chapter 19 needs Node instead; its box reads:
 
 > **Before running this notebook:** install Node.js **>= 22.19**, then `npm ci --prefix pi_lab`
 > (once). ...
-Appendices: `.[pydantic-ai]`, `.[adk]`, `.[msaf]`, `.[llamaindex]`, `.[agno]` in the main
-venv. Three frameworks have resolver-proven conflicts with the main stack and get a **fresh
-venv + registered kernel** (exact 3-command box in the notebook): `.[crewai]` (pins
-`mcp~=1.28`, `pydantic<2.13`, `openai<3`), `.[strands]` (pins `mcp<2`), `.[openai-agents]`
-(needs `openai>=3`; litellm pins `openai<3`).
+
+**Own environments.** A framework that caps a shared package below the main stack does not hold the
+main stack back. It gets a uv project under `envs/<name>` (a `pyproject.toml` naming the framework and
+this repo as an editable source, plus its own `uv.lock`) and a registered kernel:
+
+```
+uv run --project envs/<name> python -m ipykernel install --prefix .venv --name agentic-lab-<name>
+```
+
+Today that is `crewai` (`openai<3`, `httpx~=0.28.1`) and `strands` (`litellm<1.114`, `mcp<2.4`). When a cap is lifted,
+move the framework back to an extra in `pyproject.toml` and delete its folder.
 
 ## Citations
 
@@ -148,7 +159,7 @@ notebook citing an unregistered source. Paper sections use a three-column table:
 
 ## MCP version note
 
-The course pins `mcp>=1.28,<2` and teaches `FastMCP` (stdio). This is deliberate: mcp 2.0
-(released just before authoring) renamed the server API, and the surrounding ecosystem —
-arize-phoenix's `fastmcp-slim`, `agent-framework-core`, `crewai`, `strands-agents` — all pin
-`mcp<2` (resolver-verified). Chapter 13 states this with citations.
+The course teaches protocol revision 2026-07-28 and the Python SDK 2.x (`MCPServer`, `Client`). That
+revision has no `initialize` handshake and no sessions: every request carries its version and client
+capabilities in `_meta`. Chapter 13 builds that shape by hand and mentions the older handshake only
+because existing servers still use it.

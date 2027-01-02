@@ -1,0 +1,11 @@
+# Chapter 18's own environment: CrewAI needs openai<3 and httpx 0.28, the main stack is past both.
+# From the repo root, this creates envs/crewai/.venv and registers its kernel:
+#   uv run --project envs/crewai python -m ipykernel install --prefix .venv --name agentic-lab-crewai
+[project]
+name = "agentic-lab-crewai"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = ["agentic-lab", "crewai>=1.15.56,<2"]
+
+[tool.uv.sources]
+agentic-lab = { path = "../..", editable = true }

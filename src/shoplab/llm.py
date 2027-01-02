@@ -15,13 +15,13 @@ import time
 import litellm
 
 # The course default; a set MODEL env var (from .env) overrides it.
-DEFAULT_MODEL = "openrouter/deepseek/deepseek-v3.2"
+DEFAULT_MODEL = "openrouter/google/gemma-4-31b-it"
 
 # One row per call: {"model", "prompt_tokens", "completion_tokens", "cost_usd", "seconds"}
 LEDGER: list[dict] = []
 
 
-def complete(messages, *, model=None, temperature=0, max_tokens=1000, tools=None, **kw):
+def complete(messages, *, model=None, temperature=0, max_tokens=1024, tools=None, **kw):
     """Call ``litellm.completion``, record a LEDGER row, return the ModelResponse."""
     model = model or os.environ.get("MODEL", DEFAULT_MODEL)
     if tools is not None:

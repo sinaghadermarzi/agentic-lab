@@ -1,7 +1,6 @@
 // Layer 1, pi-ai: one model call with one tool, printed event by event.
 // Run from Python: shoplab.pi.run_ts("01-stream.ts", bridge=bridge)
 
-import { Type } from "@earendil-works/pi-ai";
 import type { Context, Tool } from "@earendil-works/pi-ai";
 import { deskModel, emit } from "./desk.ts";
 import { models } from "./models.ts";
@@ -10,7 +9,8 @@ import { models } from "./models.ts";
 const getOrder: Tool = {
   name: "get_order",
   description: "Look up an order by id: items, totals, status, dates.",
-  parameters: Type.Object({ order_id: Type.String({ description: "e.g. ORD-7301" }) }),
+  parameters: { type: "object", required: ["order_id"],
+                properties: { order_id: { type: "string", description: "e.g. ORD-7301" } } },
 };
 const context: Context = {
   systemPrompt: "You are the Larkspur ops desk. Look facts up with tools; never guess.",

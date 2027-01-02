@@ -6,7 +6,7 @@
 // so loading it inside the pi CLI pulls in no second copy of pi-ai. Written
 // for Node's built-in type stripping: `import type`, and no enums.
 
-import type { Message, Model, TSchema } from "@earendil-works/pi-ai";
+import type { Message, Model } from "@earendil-works/pi-ai";
 import type { AgentMessage, AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
 import type { ProviderConfig } from "@earendil-works/pi-coding-agent";
 
@@ -37,7 +37,7 @@ export const deskModel: Model<"openai-completions"> = {
   input: ["text"],
   cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, // the Python LEDGER is the meter
   contextWindow: 128000,
-  maxTokens: 1000,
+  maxTokens: 1024,
   // Plain chat completions: no `store`, no `developer` role, `max_tokens`.
   compat: {
     supportsStore: false,
@@ -90,12 +90,12 @@ export async function callDesk(name: string, args: unknown): Promise<string> {
 // door. Chapter 02's {"error": ...} result keeps its text and gains a typed
 // flag, isError: true. A successful `finish` asks pi to stop (terminate);
 // pi stops only when every call in that turn's batch asks the same.
-export async function deskTools(): Promise<AgentTool<TSchema>[]> {
+export async function deskTools(): Promise<AgentTool[]> {
   return (await deskCatalog()).map((tool) => ({
     name: tool.name,
     label: tool.name,
     description: tool.description,
-    parameters: tool.parameters as unknown as TSchema, // plain JSON Schema validates as-is
+    parameters: tool.parameters, // plain JSON Schema, as the Python side wrote it
     execute: async (_toolCallId, args): Promise<AgentToolResult<unknown>> => {
       const text = await callDesk(tool.name, args);
       const value: unknown = JSON.parse(text);
