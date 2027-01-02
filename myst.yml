@@ -74,5 +74,10 @@ project:
         - file: simplified_notebooks/README.md
 site:
   template: book-theme
+  parts:
+    primary_sidebar_footer: docs/_site/sidebar_footer.md   # empty on purpose: hides "Made with MyST"
   options:
     folders: true
+    logo_text: agentic-lab
+    favicon: docs/_site/favicon.png
+    style: docs/_site/custom.css   # colors matched to sina.page

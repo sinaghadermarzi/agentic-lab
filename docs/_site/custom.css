@@ -1,0 +1,62 @@
+/* Colors for the course site, matched to https://sina.page: slate accents on
+   gray neutrals. Only the theme's color variables are set; the full list is in
+   https://github.com/jupyter-book/myst-theme/blob/main/styles/theme-colors.css */
+
+:root {
+  --myst-color-link: #334155;
+  --myst-color-link-hover: #64748b;
+  --myst-color-link-underline: #94a3b8;
+
+  --myst-color-active: #334155;
+  --myst-color-active-bg: #e2e8f0;
+  --myst-color-active-surface: #f1f5f9;
+
+  --myst-color-primary: #475569;
+  --myst-color-primary-hover: #334155;
+  --myst-color-focus-ring: #64748b;
+  --myst-color-focus-outline: #cbd5e1;
+
+  --myst-color-accent-text: #1f2937;
+  --myst-color-accent-surface: #f1f5f9;
+  --myst-color-accent-surface-border: #cbd5e1;
+  --myst-color-accent-surface-text: #1e293b;
+
+  --myst-color-prose-body: #374151;
+  --myst-color-code: #374151;
+  --myst-color-inverse-bg: #1f2937;
+
+  --myst-color-info: #64748b;
+  --myst-color-info-bg: #f1f5f9;
+  --myst-color-info-text: #475569;
+}
+
+.dark {
+  --myst-color-link: #94a3b8;
+  --myst-color-link-hover: #cbd5e1;
+  --myst-color-link-underline: #64748b;
+
+  --myst-color-active: #cbd5e1;
+  --myst-color-active-bg: #374151;
+  --myst-color-active-surface: #374151;
+
+  --myst-color-focus-ring: #94a3b8;
+  --myst-color-focus-outline: #94a3b8;
+
+  --myst-color-accent-text: #f9fafb;
+  --myst-color-accent-surface: #374151;
+  --myst-color-accent-surface-border: #4b5563;
+  --myst-color-accent-surface-text: #f9fafb;
+
+  --myst-color-bg: #1f2937;
+  --myst-color-bg-secondary: #273244;
+  --myst-color-surface: #374151;
+  --myst-color-surface-hover: #4b5563;
+  --myst-color-prose-body: #d1d5db;
+  --myst-color-code: #cbd5e1;
+  --myst-color-inverse-bg: #f9fafb;
+  --myst-color-inverse-text: #111827;
+
+  --myst-color-info: #94a3b8;
+  --myst-color-info-bg: #111827;
+  --myst-color-info-text: #cbd5e1;
+}
