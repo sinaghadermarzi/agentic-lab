@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this course or the shoplab package, please cite it as below."
-title: "agentic-lab: a hands-on Jupyter course on agentic systems"
+title: "Agentic Systems Engineering — From First Principles to Frameworks"
 type: software
 authors:
   - family-names: Ghadermarzi

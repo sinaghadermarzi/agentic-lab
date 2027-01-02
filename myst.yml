@@ -3,7 +3,8 @@
 # yourself (they need an OpenRouter key) to see live outputs.
 version: 1
 project:
-  title: agentic-lab
+  title: Agentic Systems Engineering
+  subtitle: From First Principles to Frameworks
   authors:
     - name: Sina Ghadermarzi
   copyright: '2027'
@@ -74,10 +75,14 @@ project:
         - file: simplified_notebooks/README.md
 site:
   template: book-theme
+  nav:
+    - title: ← Back to sina.page
+      url: https://sina.page/
   parts:
     primary_sidebar_footer: docs/_site/sidebar_footer.md   # empty on purpose: hides "Made with MyST"
   options:
     folders: true
-    logo_text: agentic-lab
+    internal_domains: sina.page   # open sina.page links in the same tab
+    logo_text: Agentic Systems Engineering
     favicon: docs/_site/favicon.png
     style: docs/_site/custom.css   # colors matched to sina.page
